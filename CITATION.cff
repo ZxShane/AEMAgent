@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use AEMAgent, please cite the paper below."
+title: "AEMAgent: Cognition-Inspired Active Memory Formation for Very-Long Video Understanding"
+type: software
+authors:
+  - family-names: Zhao
+    given-names: Xian
+  - family-names: Zhang
+    given-names: Jiaming
+  - family-names: Chu
+    given-names: Haonan
+  - family-names: Bo
+    given-names: Weihao
+  - family-names: Chen
+    given-names: Xu
+  - family-names: Qiu
+    given-names: Delai
+  - family-names: Zhang
+    given-names: Yi
+  - family-names: Liu
+    given-names: Shengping
+  - family-names: Yu
+    given-names: Jian
+  - family-names: Sang
+    given-names: Jitao
+repository-code: "https://github.com/ZxShane/AEMAgent"
+date-released: 2026-08-31

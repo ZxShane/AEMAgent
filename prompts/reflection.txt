@@ -1,0 +1,18 @@
+Entities present in the scene: [{person_context}]
+Input Data:
+- Current Fact (Confirmed): {fact}
+- Prior Imagination (Predicted): {imag}
+
+Instructions:
+1. Extract atomic triples: [Subject, Predicate, Object].
+2. You MUST use the exact names from the "Entities present" list as Subjects whenever referring to a person.
+    (Note: The suffix '(ME)' indicates the first-person perspective, the user, or the camera wearer).
+3. If a person is doing an action in the Fact, assign "status": "confirmed".
+4. If an action is from the Imagination, assign "status": "predicted".
+5. Output ONLY a valid JSON list.
+
+Format:
+[
+    {{"triple": ["Entity1", "relation", "Entity2"], "status": "confirmed", "time": {time}}},
+    {{"triple": ["Entity1", "will_do", "ActionX"], "status": "predicted", "time": {time}}}
+]

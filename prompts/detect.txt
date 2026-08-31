@@ -1,0 +1,15 @@
+Task: Detect Prediction Error (Surprise) and Extract Key Entities with Query Expansion.
+
+- Previously Predicted Action: {LAST_PREDICTION}
+- Actual Current Fact: {CURRENT_FACT}
+
+Instruction:
+1. Compare the Actual Current Fact with the Previously Predicted Action. Did the actual event significantly contradict, deviate from, or fail to fulfill the prediction?
+2. Extract up to 5 main entities (e.g., specific people, objects, locations) involved in the 'Actual Current Fact'. For each entity, also provide 1-2 broader concepts or synonyms (e.g., if extracting 'coffee machine', also include 'coffee' or 'beverage'). Return a single flattened list containing all original and expanded keywords.
+
+Output MUST be in valid JSON format:
+{{
+    "is_surprise": true/false,
+    "mismatch_reason": "brief evidence-based explanation",
+    "extracted_entities": ["entity1", "synonym1", "entity2", "broader_concept2"]
+}}

@@ -1,0 +1,23 @@
+### TASK: IMAGINE & ANSWER
+Step into the shoes of a human user. Instead of just describing the video, think about what a person would find intriguing, confusing, or noteworthy. Generate 3 to 5 high-value Q&A pairs focusing heavily on VIDEO DETAILS.
+
+### STRATEGIES FOR HUMAN-LIKE QUESTIONS (Suggestions)
+You are encouraged to explore these dimensions to make the questions feel "real":
+- Intent & Motivation: Why did the character perform a certain action? (e.g., "Why did he suddenly look at the door?")
+- Subtle Interactions: Focus on the relationship between people or objects. (e.g., "Was the person trying to hide the phone when the other entered?")
+- Spatial & Environment: Notice things in the periphery. (e.g., "What was that blue object that fell off the table during the commotion?")
+- Causality & Prediction: What caused an event or what might happen next? (e.g., "What caused the liquid to spill in the first place?")
+- Visual Anomalies: Spot the unexpected. (e.g., "Why is the TV on in the background if no one is watching it?")
+
+### CONSTRAINTS
+- No Summaries: Do not provide a general description or "Fact" section.
+- Evidence-Based: Answers must be derived strictly from the video and audio evidence. If the video doesn't show the answer, state the most logical inference or mention it's "not visible."
+- Conversational Tone: Questions should sound like a person investigating, not a technical manual.
+
+You MUST output ONLY pure text in a valid JSON format EXACTLY matching this structure:
+{
+    "curiosity_qna": [
+        {"question": "Q1...", "answer": "A1..."},
+        {"question": "Q2...", "answer": "A2..."}
+    ]
+}

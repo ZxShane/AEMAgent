@@ -1,0 +1,24 @@
+{
+  "output_root": "/path/to/results/ablation",
+  "episodic_memory": "/path/to/output/episodic_memory.jsonl",
+  "semantic_root": "/path/to/output/semantic_memory",
+  "image_root": "/path/to/output/visual_memory",
+  "embedding_model": "/path/to/Qwen3-Embedding-4B",
+  "qa_roots": {"egolife": "/path/to/EgoLifeQA", "egor1": "/path/to/Ego-R1"},
+  "dataset_subjects": {
+    "egolife": ["A1_JAKE"],
+    "egor1": ["A1_JAKE", "A2_ALICE", "A3_TASHA", "A4_LUCIA", "A5_KATRINA", "A6_SHURE"]
+  },
+  "repeats": 5,
+  "common_args": ["--embedding-device", "auto"],
+  "runs": [
+    {"name": "E", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "memory_components": ["caption", "qa"]},
+    {"name": "S", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "memory_components": ["semantic"]},
+    {"name": "V", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "memory_components": ["visual"]},
+    {"name": "E+S", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "memory_components": ["caption", "qa", "semantic"]},
+    {"name": "V+E", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "memory_components": ["visual", "caption", "qa"]},
+    {"name": "V+S", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "memory_components": ["visual", "semantic"]},
+    {"name": "VES_without_QA", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "memory_components": ["visual", "caption", "semantic"]},
+    {"name": "VES_full", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "memory_components": ["visual", "caption", "qa", "semantic"]}
+  ]
+}

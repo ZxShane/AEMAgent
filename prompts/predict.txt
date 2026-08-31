@@ -1,0 +1,18 @@
+Based on the video and audio provided, and considering the following factual description and curious insights about the current scene:
+
+### FACTUAL DESCRIPTION (Caption):
+[INSERT_FACT_CAPTION_JSON_HERE]
+
+### CURIOUS INSIGHTS (Q&A Context):
+[INSERT_STAGE_1_QNA_JSON_HERE]
+
+### TASK:
+Predict what will logically happen next (in the next 1-5 seconds) based on physics, human behavior, the factual description, and the clues provided in the Q&A insights.
+Describe your prediction using natural, cohesive sentences rather than structured triples.
+
+You MUST output ONLY pure text in a valid JSON format EXACTLY matching this structure:
+{
+    "future_prediction": {
+        "predicted_event": "A cohesive natural language sentence or short paragraph describing exactly what the person will do or what will happen next.",
+    }
+}

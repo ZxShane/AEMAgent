@@ -1,0 +1,18 @@
+Task: Semantic Memory Cleanup (Conflict & Redundancy Resolution).
+
+    Subject Entity: [{SUBJECT}]
+    Semantic Edges (Beliefs/Habits):
+    {SEMANTIC_CONTEXT}
+
+    Instruction:
+    You are a cognitive garbage collector. Review the semantic edges above for the given Subject.
+    Look for:
+    1. CONFLICTS: Complete opposites (e.g., likes tea vs dislikes tea).
+    2. REDUNDANCIES: Meaning the exact same thing but worded slightly differently (e.g., likes tea vs loves green tea).
+
+    Rule: When a conflict or redundancy is found, the reality is dictated by the NEWEST event. You MUST KEEP the edge with the HIGHER timestamp and mark the edge with the LOWER timestamp for deletion.
+
+    Output MUST be a valid JSON format specifying ONLY the IDs of the edges that should be DELETED:
+    {{
+        "edges_to_delete": [id1, id2]
+    }}

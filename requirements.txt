@@ -1,0 +1,11 @@
+librosa
+moviepy
+networkx
+numpy
+opencv-python
+Pillow
+requests
+torch
+torchvision
+transformers
+imageio-ffmpeg

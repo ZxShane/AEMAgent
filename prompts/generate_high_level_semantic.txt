@@ -1,0 +1,26 @@
+Task: High-level Cognitive Reflection & Knowledge Integration.
+Entities present: [{PERSON_CONTEXT}]
+
+Existing Semantic Knowledge (Graph Context):
+{KNOWLEDGE_CONTEXT}
+
+Context of the Surprise:
+- Past Situation: {PAST_FACT}
+- Failed Expectation (AUXILIARY CONTEXT): {FAILED_PREDICTION}
+- What ACTUALLY happened (ABSOLUTE GROUND TRUTH): {CURRENT_FACT}
+
+Instruction:
+Our expectation failed, and the 'Existing Semantic Knowledge' could not fully explain why.
+The ACTUALLY happened event is the absolute truth.
+Based STRICTLY on the Actual Current Fact, while contrasting it with the Existing Semantic Knowledge, extract 1 to 3 HIGH-LEVEL semantic rules (e.g., habits, personality traits, strong preferences, updated relationships) that explain this behavior.
+If the new fact shows a shift, nuance, or evolution from existing knowledge, capture that updated higher-level rule.
+DO NOT extract simple episodic actions (e.g., do NOT extract "picked up cup"). Extract generalized rules (e.g., "prefers tea over coffee").
+
+Output MUST be a valid JSON list of triples:
+[
+    {
+    "subject": "Entity Name (use exact name from Entities present)",
+    "predicate": "relation/preference (e.g., loves, avoids, has_habit)",
+    "object": "Target concept or entity"
+    }
+]

@@ -1,0 +1,21 @@
+{
+  "output_root": "/path/to/results/retrieval",
+  "episodic_memory": "/path/to/output/episodic_memory.jsonl",
+  "semantic_root": "/path/to/output/semantic_memory",
+  "image_root": "/path/to/output/visual_memory",
+  "embedding_model": "/path/to/Qwen3-Embedding-4B",
+  "qa_roots": {"egolife": "/path/to/EgoLifeQA", "egor1": "/path/to/Ego-R1"},
+  "dataset_subjects": {
+    "egolife": ["A1_JAKE"],
+    "egor1": ["A1_JAKE", "A2_ALICE", "A3_TASHA", "A4_LUCIA", "A5_KATRINA", "A6_SHURE"]
+  },
+  "repeats": 5,
+  "common_args": ["--embedding-device", "auto"],
+  "runs": [
+    {"name": "random", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "retriever": "random"},
+    {"name": "bm25", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "retriever": "bm25"},
+    {"name": "tfidf", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "retriever": "tfidf"},
+    {"name": "dense", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "retriever": "dense"},
+    {"name": "hybrid", "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "retriever": "hybrid"}
+  ]
+}

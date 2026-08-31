@@ -1,0 +1,20 @@
+{
+  "output_root": "/path/to/results/topk",
+  "episodic_memory": "/path/to/output/episodic_memory.jsonl",
+  "semantic_root": "/path/to/output/semantic_memory",
+  "image_root": "/path/to/output/visual_memory",
+  "embedding_model": "/path/to/Qwen3-Embedding-4B",
+  "qa_roots": {"egor1": "/path/to/Ego-R1"},
+  "dataset_subjects": {
+    "egor1": ["A1_JAKE", "A2_ALICE", "A3_TASHA", "A4_LUCIA", "A5_KATRINA", "A6_SHURE"]
+  },
+  "repeats": 5,
+  "common_args": ["--embedding-device", "auto"],
+  "runs": [
+    {"name": "K3", "datasets": ["egor1"], "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "top_k": 3, "semantic_top_k": 3},
+    {"name": "K5", "datasets": ["egor1"], "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "top_k": 5, "semantic_top_k": 5},
+    {"name": "K7", "datasets": ["egor1"], "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "top_k": 7, "semantic_top_k": 7},
+    {"name": "K10", "datasets": ["egor1"], "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "top_k": 10, "semantic_top_k": 10},
+    {"name": "K15", "datasets": ["egor1"], "model": "Qwen3-VL-30B-Instruct", "base_url": "http://127.0.0.1:8001/v1", "top_k": 15, "semantic_top_k": 15}
+  ]
+}

@@ -1,0 +1,14 @@
+Task: Ground candidate semantic updates in the current observed event.
+
+Current factual caption:
+{CURRENT_FACT}
+
+Candidate semantic triples:
+{CANDIDATES}
+
+Keep only triples that are directly supported by the current factual caption or by a conservative inference from it. Remove hallucinated identities, unsupported motivations, and overly broad claims. Preserve the candidate schema.
+
+Output ONLY a valid JSON list:
+[
+  {"subject": "Entity", "predicate": "relation", "object": "Target"}
+]

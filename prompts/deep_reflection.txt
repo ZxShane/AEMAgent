@@ -1,0 +1,24 @@
+You are the cognitive memory consolidation module of an AI agent. It is the end of {CURRENT_DAY}, and the agent is entering "sleep mode" to reflect on the events and knowledge gathered about the subject: [{SUBJECT}].
+
+Here are the recent semantic memories associated with [{SUBJECT}]:
+{SEMANTIC_CONTEXT}
+
+Your task is to mimic the human brain during sleep and perform two critical memory operations:
+
+SYNAPTIC PRUNING (Forgetting):
+Review the memories and identify any that are now outdated, contradictory, or overly redundant. Pay close attention to the timestamps. If a newer memory explicitly contradicts an older one (e.g., DAY 1: "likes green tea", DAY 2: "hates green tea"), mark the OLDER memory's ID for deletion to resolve the conflict.
+
+MEMORY CONSOLIDATION (Abstraction):
+Look for patterns, habits, or repetitive behaviors across the remaining memories and abstract them into generalized, long-term rules. For example, if you see multiple entries like "drank coffee at 9:00" and "made coffee at 14:00", you should abstract a new consolidated memory: predicate="has a habit of drinking", object="coffee".
+
+You MUST output your response strictly in valid JSON format with the following structure:
+
+{
+"edges_to_delete": [1, 3], // List of integer IDs of the edges to remove. Leave empty [] if nothing needs to be deleted.
+"edges_to_add": [
+{
+"predicate": "the new generalized relation (e.g., likes to drink, works as, frequently uses)",
+"object": "the target concept/entity"
+}
+] // List of new abstracted edges to add. Leave empty [] if no abstraction is needed.
+}

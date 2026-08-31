@@ -1,0 +1,51 @@
+{
+  "output_root": "/path/to/results",
+  "episodic_memory": "/path/to/output/episodic_memory.jsonl",
+  "semantic_root": "/path/to/output/semantic_memory",
+  "image_root": "/path/to/output/visual_memory",
+  "embedding_model": "/path/to/Qwen3-Embedding-4B",
+  "qa_roots": {
+    "egolife": "/path/to/EgoLifeQA",
+    "egor1": "/path/to/Ego-R1"
+  },
+  "dataset_subjects": {
+    "egolife": ["A1_JAKE"],
+    "egor1": ["A1_JAKE", "A2_ALICE", "A3_TASHA", "A4_LUCIA", "A5_KATRINA", "A6_SHURE"]
+  },
+  "repeats": 5,
+  "common_args": ["--embedding-device", "auto"],
+  "runs": [
+    {
+      "name": "qwen35_dense_ves",
+      "model": "Qwen3.5-35B-A3B",
+      "base_url": "http://127.0.0.1:8000/v1",
+      "retriever": "dense",
+      "top_k": 5,
+      "memory_components": ["visual", "caption", "qa", "semantic"]
+    },
+    {
+      "name": "qwen3vl_dense_ves",
+      "model": "Qwen3-VL-30B-Instruct",
+      "base_url": "http://127.0.0.1:8001/v1",
+      "retriever": "dense",
+      "top_k": 5,
+      "memory_components": ["visual", "caption", "qa", "semantic"]
+    },
+    {
+      "name": "mistral_dense_ves",
+      "model": "Mistral-Small-3.1-24B-Instruct",
+      "base_url": "http://127.0.0.1:8002/v1",
+      "retriever": "dense",
+      "top_k": 5,
+      "memory_components": ["visual", "caption", "qa", "semantic"]
+    },
+    {
+      "name": "gemma3_dense_ves",
+      "model": "Gemma-3-27B-IT",
+      "base_url": "http://127.0.0.1:8003/v1",
+      "retriever": "dense",
+      "top_k": 5,
+      "memory_components": ["visual", "caption", "qa", "semantic"]
+    }
+  ]
+}

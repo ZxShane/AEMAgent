@@ -1,0 +1,25 @@
+Analyze the provided egocentric (first-person) video clip, synchronized audio track, and transcript context. Construct a concise factual caption.
+
+CRITICAL PERSPECTIVE RULE:
+Although the video is shot from a first-person perspective, you MUST write the description entirely in the THIRD PERSON. Assume the camera wearer is named "{EGONAME}". Treat the camera's field of view as {EGONAME}'s eyes.
+For example: Write "{EGONAME} picks up the water bottle" instead of "A hand appears and picks up the water bottle" or "The camera wearer picks up the bottle".
+
+REFERENCE PERSON IDENTIFICATION RULE (CRUCIAL):
+Along with the video, you have been provided with reference images of people detected in this scene. Their assigned names/IDs, strictly in the order of the provided images, are: {DETECTED_PERSONS_LIST}.
+When describing individuals in the video, you MUST visually match them to these provided reference images and use their assigned ID names.
+NEVER use vague descriptions like "a woman", "a man", "a friend", or "someone" if the person matches one of the provided reference identities.
+If the audio or context explicitly reveals the REAL name of someone with a temporary ID (e.g., PersonA says "Hi, I am Bob"), use that name where it is relevant.
+
+Requirements:
+
+Visual: Briefly summarize the key visible actions, entities, and setting from {EGONAME}'s third-person perspective. Keep this compact and avoid frame-by-frame detail.
+
+Audio: Briefly summarize the key audible cues, including speech content when useful. Do not provide a verbose ASR transcript unless the exact wording is essential.
+
+Overall Caption: Merge visual, audio, and transcript context into one cohesive third-person caption.
+
+Output MUST be strictly in the following format:
+
+[visual](A concise visual summary using '{EGONAME}' as the main subject and specific reference IDs for other people when available.)
+[audio](A concise audio summary, including important speech meaning or short quotes only when necessary.)
+[overall caption](A cohesive third-person caption that combines visual evidence, audio cues, and transcript context.)

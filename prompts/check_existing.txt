@@ -1,0 +1,16 @@
+Task: Memory Explainability Check.
+
+- Existing Semantic Knowledge (Graph):
+{KNOWLEDGE_CONTEXT}
+
+- What we logically expected (FAILED PREDICTION): {FAILED_PREDICTION}
+- What ACTUALLY happened (GROUND TRUTH FACT): {CURRENT_FACT}
+
+Instruction:
+Look at the 'Existing Semantic Knowledge'. Does this knowledge logically explain why the 'Actual Current Fact' happened, proving our expectation wrong?
+Note: The 'Actual Current Fact' is the absolute truth.
+
+Output MUST be in valid JSON format:
+{{
+    "can_explain": true/false
+}}
