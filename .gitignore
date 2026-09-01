@@ -3,6 +3,12 @@
 __pycache__/
 *.py[cod]
 data/
+dataset/
+datasets/
+EgoLife/
+EgoLifeQA/
+Ego-R1/
+ego-r1/
 models/
 output/
 results/
@@ -25,6 +31,15 @@ configs/*.json
 *.mov
 *.wav
 *.flac
+*.srt
+*.vtt
 *.jpg
 *.jpeg
 *.png
+
+# Dataset bundles must not be committed
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.7z

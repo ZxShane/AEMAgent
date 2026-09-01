@@ -9,7 +9,7 @@ AEMAgent replaces fixed-window passive recording with an active memory pipeline 
 3. **when to reflect** through prediction-error-driven semantic updates;
 4. **how to consolidate** event knowledge into compact long-term semantic memory.
 
-The repository contains the complete AEMAgent memory-construction and evaluation path for EgoLifeQA and Ego-R1 Bench. Dataset files and model weights are not redistributed.
+The repository contains the complete AEMAgent memory-construction and evaluation path for EgoLifeQA and Ego-R1 Bench. Dataset files and model weights are not redistributed. No dataset samples, annotations, archives, or download scripts are included.
 
 ## Method-to-code map
 
